@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FurryWishes - Cart</title>
+
 <link rel="stylesheet" href="style.css">
 <script src="https://kit.fontawesome.com/a076d05399.js"></script>
 </head>
@@ -11,6 +12,7 @@
 
 <header>
   <div class="logo"><i class="fa fa-paw"></i> FurryWishes</div>
+
   <nav>
     <a href="index.html">Home</a>
     <a href="shop.html">Shop</a>
@@ -18,18 +20,80 @@
     <a href="contact.html">Contact</a>
     <a href="login.html">Login</a>
     <a href="feedback.html">Feedback</a>
-
   </nav>
+
   <div class="hamburger" onclick="toggleMenu()">☰</div>
 </header>
 
-<section>
-<h2>Your Cart</h2>
-<div id="cartItems"></div>
-<h3 id="totalPrice"></h3>
-<button class="cta" onclick="checkout()">Checkout</button>
+<!-- CENTERED CART SECTION -->
+<section style="
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  text-align: center;
+">
+
+  <h2 style="margin-bottom: 25px;">Your Cart</h2>
+
+  <!-- Cart Items -->
+  <div id="cartItems"></div>
+
+  <!-- Total Price -->
+  <h3 id="totalPrice" style="margin: 25px 0; font-size: 22px;"></h3>
+
+  <!-- Buttons -->
+  <button class="cta" onclick="downloadInvoice()" style="margin: 10px;">
+    Download Invoice
+  </button>
+
+  <button class="cta" onclick="checkout()" style="margin: 10px;">
+    Checkout
+  </button>
+
 </section>
 
+<!-- Hidden Invoice Layout -->
+<div id="invoice" style="display:none; padding:20px; font-family: Arial;">
+  <h2>FurryWishes - Invoice</h2>
+
+  <p>
+    <strong>Invoice Date:</strong>
+    <span id="invoiceDate"></span>
+  </p>
+
+  <hr>
+
+  <table width="100%" border="1" cellspacing="0" cellpadding="8">
+    <thead>
+      <tr>
+        <th align="left">Item</th>
+        <th align="right">Price (₹)</th>
+      </tr>
+    </thead>
+
+    <tbody id="invoiceItems"></tbody>
+
+    <tfoot>
+      <tr>
+        <th align="right">Total</th>
+        <th align="right" id="invoiceTotal"></th>
+      </tr>
+    </tfoot>
+  </table>
+
+  <p style="margin-top:20px;">
+    Thank you for shopping with <strong>FurryWishes</strong>.
+  </p>
+</div>
+
+<!-- PDF Generator -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- Main Script -->
 <script src="script.js"></script>
+
 </body>
 </html>

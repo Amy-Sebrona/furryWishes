@@ -314,3 +314,13 @@ select {
     min-height: 120px;
   }
 }
+
+button{
+  background:#F16D34;
+  text-align:center;
+  padding:20px;
+  margin:40px;
+  border-radius:15px;
+  color:white;
+
+}
